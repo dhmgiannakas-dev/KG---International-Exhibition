@@ -1,5 +1,5 @@
 
-import "./portfolio.css";
+import "./CongressStands.css";
 
 export default function CongressStands() {
   return (
