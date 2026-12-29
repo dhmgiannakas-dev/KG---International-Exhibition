@@ -3,6 +3,10 @@ import axios from "axios";
 import "./Contact.css";
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 
+const API_URL = import.meta.env.DEV
+  ? "http://localhost:5000"
+  : import.meta.env.VITE_API_URL;
+
 const contactDetails = [
   {
     icon: <LocationOnIcon />,
@@ -48,61 +52,61 @@ export default function Contact() {
     }));
   };
 
-  
-// Μέσα στο Contact component:
-useEffect(() => {
-  console.log("Loading changed:", loading);
-}, [loading]);
 
-const handleSubmit = async (event) => {
-  event.preventDefault();
+  // Μέσα στο Contact component:
+  useEffect(() => {
+    console.log("Loading changed:", loading);
+  }, [loading]);
 
-  if (loading) return;
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
-  const formElement = event.currentTarget;
+    if (loading) return;
 
-  // Validate before sending
-  if (!formElement.reportValidity() || !consent) {
-    return;
-  }
+    const formElement = event.currentTarget;
 
-  setLoading(true);
-  setStatus("");
+    // Validate before sending
+    if (!formElement.reportValidity() || !consent) {
+      return;
+    }
 
-  try {
-    const response = await axios.post(
-  `${import.meta.env.VITE_API_URL}/api/contact`,
-  form
-);
+    setLoading(true);
+    setStatus("");
 
-    // Axios resolves successful 2xx responses
-    setStatus(
-      response.data.message || "Message sent successfully!"
-    );
+    try {
+      const response = await axios.post(
+        `${API_URL}/api/contact`,
+        form
+      );
 
-    // Reset form after success
-    setForm({
-      name: "",
-      email: "",
-      phone: "",
-      subject: "",
-      message: "",
-    });
+      // Axios resolves successful 2xx responses
+      setStatus(
+        response.data.message || "Message sent successfully!"
+      );
 
-    setConsent(false);
+      // Reset form after success
+      setForm({
+        name: "",
+        email: "",
+        phone: "",
+        subject: "",
+        message: "",
+      });
 
-  } catch (error) {
-    console.error("Contact form error:", error);
+      setConsent(false);
 
-    setStatus(
-      error.response?.data?.message ||
-      "Κάτι πήγε στραβά. Δοκίμασε ξανά."
-    );
+    } catch (error) {
+      console.error("Contact form error:", error);
 
-  } finally {
-    setLoading(false);
-  }
-};
+      setStatus(
+        error.response?.data?.message ||
+        "Κάτι πήγε στραβά. Δοκίμασε ξανά."
+      );
+
+    } finally {
+      setLoading(false);
+    }
+  };
 
 
   return (

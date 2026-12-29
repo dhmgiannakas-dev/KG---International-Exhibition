@@ -39,9 +39,6 @@ export default function Footer() {
             <h2>
               Make your next <em>exhibition unforgettable.</em>
             </h2>
-            <a className="kg-button kg-button--gold kg-footer__cta" href={enquiryEmail}>
-              Start a Project <ArrowOutwardIcon fontSize="small" aria-hidden="true" />
-            </a>
           </div>
 
           {/* Navigation and contact information */}

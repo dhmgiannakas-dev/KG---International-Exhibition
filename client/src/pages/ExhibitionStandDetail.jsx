@@ -11,7 +11,7 @@ import {
   getStandDetail,
 } from "../data/exhibitionStands";
 
-import "./exhibitionStands.css";
+import "./Portfolio.css";
 
 /**
  * Shared detail page for every exhibition stand.
@@ -183,13 +183,6 @@ export default function ExhibitionStandDetail() {
               design, practical functionality and experienced
               construction to create memorable brand experiences.
             </p>
-
-            <a
-              className="kg-button kg-button--gold"
-              href="mailto:info@k-g.gr?subject=Exhibition%20Stand%20Enquiry"
-            >
-              Discuss your project ↗
-            </a>
           </div>
 
         </div>

@@ -45,9 +45,6 @@
 /* Gold emphasized words */
 .kg-footer__intro em { color: var(--kg-gold, #f3c55c); font-style: normal; }
 
-/* Footer CTA icon and label alignment */
-.kg-footer__cta { display: inline-flex; align-items: center; justify-content: center; gap: 12px; max-width: 100%; }
-
 /* Explore and contact side-by-side */
 .kg-footer__columns {
   display: grid;
@@ -197,9 +194,6 @@
 
   /* Mobile headline scale */
   .kg-footer__intro h2 { font-size: clamp(32px, 8vw, 42px); }
-
-  /* CTA must never exceed viewport width */
-  .kg-footer__cta { width: fit-content; max-width: 100%; font-size: 13px; padding: 13px 18px; }
 
   /* Stack Explore and Contact for readable text */
   .kg-footer__columns { grid-template-columns: minmax(0, 1fr); gap: 38px; padding-top: 0; }

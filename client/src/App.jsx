@@ -1,8 +1,10 @@
+
 import { Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
-import ExhibitionStands from "./pages/exhibitionStands";
+import Portfolio from "./pages/portfolio";
+import CongressStands from "./pages/CongressStands";
 import Projects from "./pages/Projects";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
@@ -15,6 +17,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+
       {/* Global Header */}
       <Header />
 
@@ -22,16 +25,30 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
+
           <Route
-            path="/exhibition-stands"
-            element={<ExhibitionStands />}
+            path="/portfolio"
+            element={<Portfolio />}
           />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
+
           <Route
-            path="/exhibition-stands"
-            element={<ExhibitionStands />}
+            path="/portfolio/congress-stands"
+            element={<CongressStands />}
+          />
+
+          <Route
+            path="/projects"
+            element={<Projects />}
+          />
+
+          <Route
+            path="/about"
+            element={<About />}
+          />
+
+          <Route
+            path="/contact"
+            element={<Contact />}
           />
 
           <Route
@@ -43,9 +60,14 @@ export default function App() {
           <Route
             path="*"
             element={
-              <div className="kg-container" style={{ padding: "120px 0" }}>
+              <div
+                className="kg-container"
+                style={{ padding: "120px 0" }}
+              >
                 <h1>404 — Page Not Found</h1>
-                <p>The page you are looking for does not exist.</p>
+                <p>
+                  The page you are looking for does not exist.
+                </p>
               </div>
             }
           />

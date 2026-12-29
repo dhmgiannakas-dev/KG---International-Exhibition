@@ -34,14 +34,18 @@ const transporter = nodemailer.createTransport({
 
 
 app.post("/api/contact", contactLimiter, async (req, res) => {
-  const result = contactSchema.safeParse(req.body);
+const result = contactSchema.safeParse(req.body);
 
-  if (!result.success) {
-    return res.status(400).json({
-      message: "Validation failed",
-      errors: z.flattenError(result.error).fieldErrors,
-    });
-  }
+if (!result.success) {
+  const errors = z.flattenError(result.error).fieldErrors;
+
+  console.log("Validation errors:", errors);
+
+  return res.status(400).json({
+    message: "Validation failed",
+    errors,
+  });
+}
 
   const { name, email, phone, subject, message } = result.data;
 

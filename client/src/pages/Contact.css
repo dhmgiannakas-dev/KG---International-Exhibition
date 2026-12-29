@@ -355,6 +355,29 @@ All selectors scoped under .kg-contact-page
   display: block;
 }
 
+/* ==================== SUBMIT BUTTON STATES ==================== */
+
+.kg-contact-page__submit {
+  cursor: pointer;
+  transition:
+    background .25s ease,
+    opacity .25s ease,
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+/* Disabled / Sending state */
+.kg-contact-page__submit:disabled,
+.kg-contact-page__submit:disabled:hover,
+.kg-contact-page__submit:disabled:active {
+  background: #d6b56d;
+  opacity: .5;
+  cursor: not-allowed;
+  filter: saturate(.5);
+  transform: none;
+  box-shadow: none;
+}
+
 /* TABLET */
 
 @media (min-width: 601px) and (max-width: 1024px) {

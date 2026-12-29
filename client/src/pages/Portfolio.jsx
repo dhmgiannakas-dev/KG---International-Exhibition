@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import Skeleton from "@mui/material/Skeleton";
 import ExhibitionCard from "../components/ExhibitionCard";
 import { exhibitionStands } from "../data/exhibitionStands";
-import "./exhibitionStands.css";
+import "./portfolio.css";
 
 /** Exhibition stands archive with a searchable project grid. */
 export default function ExhibitionStands() {
@@ -45,7 +45,7 @@ export default function ExhibitionStands() {
         <div className="kg-container kg-exhibitions__hero-inner">
           <p className="kg-eyebrow">KG / What we create</p>
           <h1>
-            Exhibition <em>Stands.</em>
+            Portfolio<em>.</em>
           </h1>
           <p className="kg-exhibitions__lead">
             Designed to make an impression. Built with purpose, crafted with passion, and made to last.
