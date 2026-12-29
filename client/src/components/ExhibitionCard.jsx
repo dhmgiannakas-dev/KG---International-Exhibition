@@ -18,9 +18,6 @@ export default function ExhibitionCard({ stand, index }) {
           <span className="kg-exhibition-card__number">
             {String(index + 1).padStart(2, "0")}
           </span>
-          <span className="kg-exhibition-card__arrow" aria-hidden="true">
-            ↗
-          </span>
         </div>
 
         <div className="kg-exhibition-card__info">
